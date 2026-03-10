@@ -11,14 +11,19 @@ import {
 const setupErrorMessage =
   "Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY. Configure the consent app before using OAuth authorization.";
 
+const defaultSupabaseUrl = "https://helavgrvwipmdvyejfom.supabase.co";
+const defaultSupabaseAnonKey = "sb_publishable_KbEcBIXJV2oJerpcSdL8Xg_ec10R9p-";
+
 const app = document.querySelector<HTMLElement>("#app");
 
 if (!app) {
   throw new Error("Missing #app container.");
 }
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+const supabaseUrl =
+  (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? defaultSupabaseUrl;
+const supabaseAnonKey =
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? defaultSupabaseAnonKey;
 
 if (!supabaseUrl || !supabaseAnonKey) {
   renderShell(
