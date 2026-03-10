@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/create_media_session.output.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "request_id", "data", "error"],
+      "properties": {
+        "ok": { "const": true },
+        "request_id": { "$ref": "./_shared.schema.json#/$defs/requestId" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "media_session_id",
+            "device_id",
+            "session_type",
+            "status",
+            "requested_tracks",
+            "transport",
+            "created_at",
+            "expires_at",
+            "signaling"
+          ],
+          "properties": {
+            "media_session_id": { "type": "string", "minLength": 1 },
+            "device_id": { "type": "string", "minLength": 1 },
+            "session_type": {
+              "type": "string",
+              "enum": ["audio_call", "video_call", "screen_share", "audio_video_call"]
+            },
+            "status": {
+              "type": "string",
+              "enum": ["creating", "awaiting_device", "signaling", "active"]
+            },
+            "requested_tracks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["audio_in", "audio_out", "video_main", "screen_share"]
+              }
+            },
+            "transport": { "const": "webrtc" },
+            "created_at": { "type": "string", "format": "date-time" },
+            "expires_at": { "type": "string", "format": "date-time" },
+            "signaling": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "transport",
+                "signaling_mode",
+                "session_channel",
+                "offer_role",
+                "ice_servers"
+              ],
+              "properties": {
+                "transport": { "const": "webrtc" },
+                "signaling_mode": { "type": "string", "enum": ["supabase_realtime"] },
+                "session_channel": { "type": "string", "minLength": 1 },
+                "offer_role": { "type": "string", "enum": ["llm_client", "device_runtime"] },
+                "ice_servers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["urls"],
+                    "properties": {
+                      "urls": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": { "type": "string", "minLength": 1 }
+                      },
+                      "username": { "type": "string" },
+                      "credential": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "error": { "type": "null" }
+      }
+    },
+    { "$ref": "./_shared.schema.json#/$defs/failureEnvelope" }
+  ]
+}

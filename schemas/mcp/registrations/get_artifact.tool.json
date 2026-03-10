@@ -1,0 +1,24 @@
+{
+  "name": "get_artifact",
+  "title": "Get Artifact",
+  "description": "Resolve one artifact reference into metadata plus a short-lived signed URL.",
+  "inputSchema": {
+    "$ref": "../get_artifact.input.schema.json"
+  },
+  "outputSchema": {
+    "$ref": "../get_artifact.output.schema.json"
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "x-sensact": {
+    "phase": "v1",
+    "requiresAuth": true,
+    "userScope": "current_user",
+    "resultMode": "artifact_access_descriptor",
+    "deploymentTarget": "supabase_edge_function",
+    "authMode": "supabase_oauth_remote_mcp"
+  }
+}

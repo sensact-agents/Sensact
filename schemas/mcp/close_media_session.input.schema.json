@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/close_media_session.input.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["media_session_id"],
+  "properties": {
+    "media_session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

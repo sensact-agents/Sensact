@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/list_devices.input.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "include_offline": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/_shared.schema.json",
+  "$defs": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "details"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "details": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "deviceSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device_id",
+        "name",
+        "platform",
+        "status",
+        "online",
+        "last_seen_at",
+        "permission_summary",
+        "blocked_capabilities"
+      ],
+      "properties": {
+        "device_id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "platform": { "type": "string", "enum": ["android", "ios", "desktop"] },
+        "status": { "type": "string", "enum": ["active", "offline", "revoked"] },
+        "online": { "type": "boolean" },
+        "last_seen_at": { "type": ["string", "null"], "format": "date-time" },
+        "permission_summary": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["granted", "denied", "restricted", "unknown"]
+          }
+        },
+        "blocked_capabilities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capability_id",
+        "capability_key",
+        "category",
+        "name",
+        "risk_level",
+        "availability",
+        "supports_stream",
+        "input_schema",
+        "output_schema",
+        "artifact_types",
+        "unavailable_reason"
+      ],
+      "properties": {
+        "capability_id": { "type": "string", "minLength": 1 },
+        "capability_key": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "enum": ["vision", "voice", "contacts", "device", "action"] },
+        "name": { "type": "string", "minLength": 1 },
+        "risk_level": { "type": "string", "enum": ["low", "moderate", "high"] },
+        "availability": { "type": "string", "enum": ["available", "blocked", "unavailable"] },
+        "supports_stream": { "type": "boolean" },
+        "input_schema": { "type": "object", "additionalProperties": true },
+        "output_schema": { "type": "object", "additionalProperties": true },
+        "artifact_types": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["image", "audio", "video", "json"] }
+        },
+        "unavailable_reason": { "type": ["string", "null"] }
+      }
+    },
+    "artifactDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "artifact_type", "mime_type"],
+      "properties": {
+        "artifact_id": { "type": "string", "minLength": 1 },
+        "artifact_type": { "type": "string", "enum": ["image", "audio", "video", "json"] },
+        "mime_type": { "type": "string", "minLength": 1 }
+      }
+    },
+    "failureEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "request_id", "data", "error"],
+      "properties": {
+        "ok": { "const": false },
+        "request_id": { "$ref": "#/$defs/requestId" },
+        "data": { "type": "null" },
+        "error": { "$ref": "#/$defs/error" }
+      }
+    }
+  }
+}

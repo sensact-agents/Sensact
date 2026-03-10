@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/list_devices.output.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "request_id", "data", "error"],
+      "properties": {
+        "ok": { "const": true },
+        "request_id": { "$ref": "./_shared.schema.json#/$defs/requestId" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["devices"],
+          "properties": {
+            "devices": {
+              "type": "array",
+              "items": { "$ref": "./_shared.schema.json#/$defs/deviceSummary" }
+            }
+          }
+        },
+        "error": { "type": "null" }
+      }
+    },
+    { "$ref": "./_shared.schema.json#/$defs/failureEnvelope" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/list_device_capabilities.output.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "request_id", "data", "error"],
+      "properties": {
+        "ok": { "const": true },
+        "request_id": { "$ref": "./_shared.schema.json#/$defs/requestId" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["device_id", "capabilities"],
+          "properties": {
+            "device_id": { "type": "string", "minLength": 1 },
+            "capabilities": {
+              "type": "array",
+              "items": { "$ref": "./_shared.schema.json#/$defs/capability" }
+            }
+          }
+        },
+        "error": { "type": "null" }
+      }
+    },
+    { "$ref": "./_shared.schema.json#/$defs/failureEnvelope" }
+  ]
+}

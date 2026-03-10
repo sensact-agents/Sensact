@@ -1,0 +1,25 @@
+{
+  "name": "invoke_device_capability",
+  "title": "Invoke Device Capability",
+  "description": "Invoke one capability on one device, then return structured output, artifact references, or both.",
+  "inputSchema": {
+    "$ref": "../invoke_device_capability.input.schema.json"
+  },
+  "outputSchema": {
+    "$ref": "../invoke_device_capability.output.schema.json"
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "idempotentHint": false,
+    "openWorldHint": false
+  },
+  "x-sensact": {
+    "phase": "v1",
+    "requiresAuth": true,
+    "userScope": "current_user",
+    "resultMode": "structured_or_artifact",
+    "riskAware": true,
+    "deploymentTarget": "supabase_edge_function",
+    "authMode": "supabase_oauth_remote_mcp"
+  }
+}

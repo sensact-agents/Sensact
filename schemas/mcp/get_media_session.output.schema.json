@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/get_media_session.output.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "request_id", "data", "error"],
+      "properties": {
+        "ok": { "const": true },
+        "request_id": { "$ref": "./_shared.schema.json#/$defs/requestId" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "media_session_id",
+            "device_id",
+            "session_type",
+            "status",
+            "participants",
+            "tracks",
+            "signaling"
+          ],
+          "properties": {
+            "media_session_id": { "type": "string", "minLength": 1 },
+            "device_id": { "type": "string", "minLength": 1 },
+            "session_type": {
+              "type": "string",
+              "enum": ["audio_call", "video_call", "screen_share", "audio_video_call"]
+            },
+            "status": {
+              "type": "string",
+              "enum": ["creating", "awaiting_device", "signaling", "active", "closing", "closed", "failed"]
+            },
+            "participants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["participant_type", "status"],
+                "properties": {
+                  "participant_type": {
+                    "type": "string",
+                    "enum": ["llm_client", "device_runtime"]
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["invited", "joined", "left", "failed"]
+                  },
+                  "failed_reason": {
+                    "type": ["string", "null"]
+                  }
+                }
+              }
+            },
+            "tracks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["track_type", "status"],
+                "properties": {
+                  "track_type": {
+                    "type": "string",
+                    "enum": ["audio_in", "audio_out", "video_main", "screen_share"]
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["requested", "negotiating", "live", "muted", "ended", "failed"]
+                  },
+                  "failed_reason": {
+                    "type": ["string", "null"]
+                  }
+                }
+              }
+            },
+            "signaling": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "transport",
+                "signaling_mode",
+                "session_channel",
+                "offer_role",
+                "ice_servers"
+              ],
+              "properties": {
+                "transport": { "const": "webrtc" },
+                "signaling_mode": { "type": "string", "enum": ["supabase_realtime"] },
+                "session_channel": { "type": "string", "minLength": 1 },
+                "offer_role": { "type": "string", "enum": ["llm_client", "device_runtime"] },
+                "ice_servers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["urls"],
+                    "properties": {
+                      "urls": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": { "type": "string", "minLength": 1 }
+                      },
+                      "username": { "type": "string" },
+                      "credential": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            },
+            "failed_reason": { "type": ["string", "null"] },
+            "close_reason": { "type": ["string", "null"] }
+          }
+        },
+        "error": { "type": "null" }
+      }
+    },
+    { "$ref": "./_shared.schema.json#/$defs/failureEnvelope" }
+  ]
+}

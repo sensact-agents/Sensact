@@ -1,0 +1,10 @@
+.DS_Store
+
+# Nested upstream repository, not part of this project snapshot.
+mediapipe/
+
+# Local app and build outputs.
+services/oauth-consent-app/node_modules/
+services/oauth-consent-app/dist/
+services/mcp-service/node_modules/
+supabase/.temp/

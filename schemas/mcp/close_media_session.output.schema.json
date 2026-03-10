@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/close_media_session.output.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "request_id", "data", "error"],
+      "properties": {
+        "ok": { "const": true },
+        "request_id": { "$ref": "./_shared.schema.json#/$defs/requestId" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["media_session_id", "status", "closed_at", "close_reason"],
+          "properties": {
+            "media_session_id": { "type": "string", "minLength": 1 },
+            "status": { "const": "closed" },
+            "closed_at": { "type": "string", "format": "date-time" },
+            "close_reason": { "type": "string", "minLength": 1 }
+          }
+        },
+        "error": { "type": "null" }
+      }
+    },
+    { "$ref": "./_shared.schema.json#/$defs/failureEnvelope" }
+  ]
+}

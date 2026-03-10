@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/create_media_session.input.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["device_id", "session_type", "requested_tracks"],
+  "properties": {
+    "device_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_type": {
+      "type": "string",
+      "enum": ["audio_call", "video_call", "screen_share", "audio_video_call"]
+    },
+    "requested_tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["audio_in", "audio_out", "video_main", "screen_share"]
+      }
+    },
+    "expires_in_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 600
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

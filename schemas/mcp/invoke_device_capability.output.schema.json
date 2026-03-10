@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sensact.local/schemas/mcp/invoke_device_capability.output.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "request_id", "data", "error"],
+      "properties": {
+        "ok": { "const": true },
+        "request_id": { "$ref": "./_shared.schema.json#/$defs/requestId" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "job_id",
+            "device_id",
+            "capability",
+            "status",
+            "result_type",
+            "structured_result",
+            "artifacts",
+            "summary"
+          ],
+          "properties": {
+            "job_id": { "type": "string", "minLength": 1 },
+            "device_id": { "type": "string", "minLength": 1 },
+            "capability": { "type": "string", "minLength": 1 },
+            "status": { "type": "string", "enum": ["succeeded"] },
+            "result_type": { "type": "string", "enum": ["structured", "artifact", "mixed"] },
+            "structured_result": {
+              "oneOf": [
+                { "type": "object", "additionalProperties": true },
+                { "type": "null" }
+              ]
+            },
+            "artifacts": {
+              "type": "array",
+              "items": { "$ref": "./_shared.schema.json#/$defs/artifactDescriptor" }
+            },
+            "summary": { "type": "string", "minLength": 1 }
+          }
+        },
+        "error": { "type": "null" }
+      }
+    },
+    { "$ref": "./_shared.schema.json#/$defs/failureEnvelope" }
+  ]
+}

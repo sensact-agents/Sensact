@@ -1,0 +1,24 @@
+{
+  "name": "list_device_capabilities",
+  "title": "List Device Capabilities",
+  "description": "List available and blocked capabilities for one device owned by the authenticated user.",
+  "inputSchema": {
+    "$ref": "../list_device_capabilities.input.schema.json"
+  },
+  "outputSchema": {
+    "$ref": "../list_device_capabilities.output.schema.json"
+  },
+  "annotations": {
+    "readOnlyHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+  },
+  "x-sensact": {
+    "phase": "v1",
+    "requiresAuth": true,
+    "userScope": "current_user",
+    "resultMode": "structured",
+    "deploymentTarget": "supabase_edge_function",
+    "authMode": "supabase_oauth_remote_mcp"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "server": {
+    "name": "Sensact MCP Server",
+    "deployment_target": "supabase_edge_function",
+    "server_url_template": "https://<project-ref>.supabase.co/functions/v1/mcp",
+    "protected_resource_metadata_url_template": "https://<project-ref>.supabase.co/functions/v1/mcp/.well-known/oauth-protected-resource",
+    "auth_mode": "supabase_oauth_remote_mcp",
+    "oauth_issuer_template": "https://<project-ref>.supabase.co/auth/v1",
+    "oauth_authorization_server_metadata_url_template": "https://<project-ref>.supabase.co/auth/v1/.well-known/oauth-authorization-server"
+  },
+  "tools": [
+    {
+      "name": "list_devices",
+      "phase": "v1",
+      "registration_file": "./list_devices.tool.json"
+    },
+    {
+      "name": "list_device_capabilities",
+      "phase": "v1",
+      "registration_file": "./list_device_capabilities.tool.json"
+    },
+    {
+      "name": "invoke_device_capability",
+      "phase": "v1",
+      "registration_file": "./invoke_device_capability.tool.json"
+    },
+    {
+      "name": "get_artifact",
+      "phase": "v1",
+      "registration_file": "./get_artifact.tool.json"
+    },
+    {
+      "name": "create_media_session",
+      "phase": "v2",
+      "registration_file": "./create_media_session.tool.json"
+    },
+    {
+      "name": "get_media_session",
+      "phase": "v2",
+      "registration_file": "./get_media_session.tool.json"
+    },
+    {
+      "name": "close_media_session",
+      "phase": "v2",
+      "registration_file": "./close_media_session.tool.json"
+    }
+  ]
+}

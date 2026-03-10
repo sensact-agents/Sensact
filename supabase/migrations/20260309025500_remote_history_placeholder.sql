@@ -1,0 +1,2 @@
+-- Historical remote migration placeholder.
+-- This file aligns local migration history with the linked Supabase project.
