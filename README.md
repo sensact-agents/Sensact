@@ -4,6 +4,17 @@ Sensact is a `Supabase`-hosted `remote MCP` device platform.
 
 The goal is to let `LLM` clients such as `Codex` or `Claude` discover and invoke capabilities on user-owned devices through a standard MCP server, while `Supabase Auth` provides the OAuth 2.1 authorization flow and `Postgres + Realtime + Storage` provide the control plane.
 
+## MCP Registry Preview
+
+`Sensact` is prepared for the official MCP Registry as a `remote-only public preview` server.
+
+- Registry name: `io.github.sensact-agents/sensact`
+- Registry metadata file: [server.json](/Users/luolingfeng/Sensact/server.json)
+- Canonical repository: `https://github.com/sensact-agents/Sensact`
+- Public preview MCP URL: `https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp`
+- Public preview protected resource metadata: `https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp/.well-known/oauth-protected-resource`
+- Public preview authorization server metadata: `https://helavgrvwipmdvyejfom.supabase.co/auth/v1/.well-known/oauth-authorization-server`
+
 ## Current Scope
 
 `v1` is focused on one-shot device capability invocation:
@@ -33,7 +44,7 @@ Planned later phases:
 - [services/mcp-service](/Users/luolingfeng/Sensact/services/mcp-service)
   - Shared TypeScript package for MCP tool definitions and server-side structure
 - [services/oauth-consent-app](/Users/luolingfeng/Sensact/services/oauth-consent-app)
-  - Browser consent UI for the Supabase OAuth server at `/oauth/consent`
+  - Browser auth + consent UI for the Supabase OAuth server at `/` and `/oauth/consent`
 - [supabase](/Users/luolingfeng/Sensact/supabase)
   - Edge Function MCP gateway, migrations, config, seed
 
@@ -58,13 +69,13 @@ Implemented in this repository:
 - protected resource metadata and `WWW-Authenticate` challenge for remote MCP OAuth
 - `list_devices`, `list_device_capabilities`, `invoke_device_capability`, `get_artifact`
 - Supabase SQL migrations for core registry, capability, execution, artifact, and RLS setup
-- local OAuth consent app for `Supabase Auth` authorization UI
+- browser auth app with Google sign-in, magic-link fallback, and OAuth consent UI for `Supabase Auth`
 
 Known limitations:
 
 - No real device runtime is wired yet, so device discovery depends on external device registration
 - `invoke_device_capability` requires an actual device runtime to consume jobs and write results
-- The consent app is local-only until deployed to a stable web host
+- The consent app should be served from `https://www.sensactagent.com/oauth/consent` in production
 
 ## Prerequisites
 
@@ -86,7 +97,7 @@ npm install
 npm run typecheck
 ```
 
-### 2. OAuth consent app
+### 2. Web auth app
 
 ```bash
 cd /Users/luolingfeng/Sensact/services/oauth-consent-app
@@ -105,10 +116,18 @@ npm install
 npm run dev
 ```
 
-By default the consent app runs at:
+For local development the web auth app runs at:
 
 ```text
+http://127.0.0.1:3000/
 http://127.0.0.1:3000/oauth/consent
+```
+
+Production web auth URLs:
+
+```text
+https://www.sensactagent.com/
+https://www.sensactagent.com/oauth/consent
 ```
 
 ### 3. Supabase schema and function deployment
@@ -131,30 +150,44 @@ supabase functions deploy mcp --project-ref <project-ref> --use-api --no-verify-
 
 ## MCP Endpoints
 
-Server URL:
+Public preview server URL:
+
+```text
+https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp
+```
+
+Public preview protected resource metadata:
+
+```text
+https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp/.well-known/oauth-protected-resource
+```
+
+Public preview authorization server metadata:
+
+```text
+https://helavgrvwipmdvyejfom.supabase.co/auth/v1/.well-known/oauth-authorization-server
+```
+
+Deployment template:
 
 ```text
 https://<project-ref>.supabase.co/functions/v1/mcp
-```
-
-Protected resource metadata:
-
-```text
 https://<project-ref>.supabase.co/functions/v1/mcp/.well-known/oauth-protected-resource
-```
-
-Authorization server metadata:
-
-```text
 https://<project-ref>.supabase.co/auth/v1/.well-known/oauth-authorization-server
 ```
 
-## Using With Codex
+## Using With MCP Clients
 
-Add the remote MCP server:
+Registry lookup:
 
 ```bash
-codex mcp add sensact --url https://<project-ref>.supabase.co/functions/v1/mcp
+curl "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.sensact-agents/sensact"
+```
+
+Fallback install for `Codex`:
+
+```bash
+codex mcp add sensact --url https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp
 ```
 
 Log in through Supabase OAuth:
@@ -168,6 +201,40 @@ Check status:
 ```bash
 codex mcp list
 codex mcp get sensact
+```
+
+Fallback install for `Claude Code`:
+
+```bash
+claude mcp add --transport http sensact https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp
+```
+
+## Publishing To MCP Registry
+
+The repository publishes to the official MCP Registry from Git tags via GitHub Actions OIDC.
+
+Create and push a release tag:
+
+```bash
+git tag vX.Y.Z
+git push origin vX.Y.Z
+```
+
+The workflow at [.github/workflows/publish-mcp.yml](/Users/luolingfeng/Sensact/.github/workflows/publish-mcp.yml) will:
+
+- run the repository-level publication tests
+- typecheck `services/mcp-service`
+- test and build `services/oauth-consent-app`
+- smoke test the public preview MCP endpoint
+- validate `server.json` against its `$schema`
+- stamp the pushed tag version into `server.json`
+- authenticate with `mcp-publisher login github-oidc`
+- publish `io.github.sensact-agents/sensact` to the Registry
+
+After publication, verify the public entry:
+
+```bash
+curl "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.sensact-agents/sensact"
 ```
 
 ## Verification Commands
@@ -187,12 +254,21 @@ cd /Users/luolingfeng/Sensact/services/mcp-service
 npm run typecheck
 ```
 
+Registry publication assets:
+
+```bash
+cd /Users/luolingfeng/Sensact
+node --test scripts/registry-publication.test.mjs
+node scripts/validate-server-json.mjs
+node scripts/smoke-test-remote-mcp.mjs
+```
+
 Remote MCP discovery:
 
 ```bash
-curl -i https://<project-ref>.supabase.co/functions/v1/mcp
-curl -i https://<project-ref>.supabase.co/functions/v1/mcp/.well-known/oauth-protected-resource
-curl -i https://<project-ref>.supabase.co/auth/v1/.well-known/oauth-authorization-server
+curl -i https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp
+curl -i https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp/.well-known/oauth-protected-resource
+curl -i https://helavgrvwipmdvyejfom.supabase.co/auth/v1/.well-known/oauth-authorization-server
 ```
 
 ## Git

@@ -22,7 +22,7 @@
 当前 `Supabase Auth` 配置采用：
 
 - `site_url`
-  - `http://127.0.0.1:3000`
+  - `https://www.sensactagent.com`
 - `authorization_url_path`
   - `/oauth/consent`
 - `allow_dynamic_registration`
@@ -31,7 +31,7 @@
 因此浏览器授权 UI 的宿主路径固定为：
 
 ```text
-http://127.0.0.1:3000/oauth/consent
+https://www.sensactagent.com/oauth/consent
 ```
 
 生产环境只替换 host，不替换 path 语义。
@@ -145,7 +145,7 @@ consent 页面只做 OAuth 级授权，不替代调用时风控。
 
 一个新工程师应能根据本文完成：
 
-1. 在本地应用里实现 `/oauth/consent`
+1. 在生产 web 应用里实现 `/oauth/consent`
 2. 正确读取 Supabase authorization request
 3. 正确 approve / deny
 4. 让 remote MCP 客户端完成一次标准授权

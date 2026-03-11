@@ -147,11 +147,15 @@ max_indexes = 5
 enabled = true
 # The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
 # in emails.
-site_url = "https://skill-deploy-tzpm7mi6vt-codex-agent-deploys.vercel.app"
+site_url = "https://www.sensactagent.com"
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
 additional_redirect_urls = [
   "http://127.0.0.1:3000",
   "http://127.0.0.1:3000/oauth/consent",
+  "https://sensactagent.com",
+  "https://sensactagent.com/oauth/consent",
+  "https://www.sensactagent.com",
+  "https://www.sensactagent.com/oauth/consent",
   "https://skill-deploy-tzpm7mi6vt-codex-agent-deploys.vercel.app",
   "https://skill-deploy-tzpm7mi6vt-codex-agent-deploys.vercel.app/oauth/consent",
 ]

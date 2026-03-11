@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sensact-agents/sensact",
+  "title": "Sensact",
+  "description": "An authenticated remote MCP server for user-owned devices and one-shot capability invocation.",
+  "websiteUrl": "https://www.sensactagent.com",
+  "repository": {
+    "url": "https://github.com/sensact-agents/Sensact",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://helavgrvwipmdvyejfom.supabase.co/functions/v1/mcp"
+    }
+  ]
+}
