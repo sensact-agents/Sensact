@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "sensactagent.com"
+        }
+      ],
+      "destination": "https://www.sensactagent.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "sensactagent.com"
+        }
+      ],
+      "destination": "https://www.sensactagent.com/:path*",
+      "permanent": true
+    }
+  ]
+}

@@ -1,10 +1,12 @@
-# Sensact OAuth Consent App
+# Sensact Web Auth App
 
-This package hosts the browser consent UI for the Supabase OAuth server used by `Sensact`.
+This package hosts the browser auth and consent UI for the Supabase OAuth server used by `Sensact`.
 
 ## Routes
 
+- `/`
 - `/oauth/consent`
+- production target: `https://www.sensactagent.com/oauth/consent`
 
 ## Local development
 
@@ -18,11 +20,14 @@ npm install
 npm run dev
 ```
 
-The dev server runs at `http://127.0.0.1:3000`, which matches the current Supabase `site_url` configuration.
+The dev server runs at `http://127.0.0.1:3000` for local iteration. The production `site_url` should point to `https://www.sensactagent.com`.
 
 ## Behavior
 
-- If the browser has no Supabase session, the page prompts for email magic-link sign-in.
+- `/` acts as the primary Sensact web auth entry point.
+- The app supports Google sign-in via `supabase.auth.signInWithOAuth({ provider: "google" })`.
+- Passwordless email magic-link sign-in remains available as a fallback.
+- If the browser has no Supabase session on `/oauth/consent`, the page prompts for sign-in before resuming the pending MCP authorization request.
 - Once signed in, the page calls:
   - `supabase.auth.oauth.getAuthorizationDetails`
   - `supabase.auth.oauth.approveAuthorization`
