@@ -1,0 +1,67 @@
+name: Publish to MCP Registry
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "lts/*"
+
+      - name: Verify registry publication assets
+        run: node --test scripts/registry-publication.test.mjs
+
+      - name: Install MCP service dependencies
+        working-directory: services/mcp-service
+        run: npm ci
+
+      - name: Typecheck MCP service
+        working-directory: services/mcp-service
+        run: npm run typecheck
+
+      - name: Install OAuth consent app dependencies
+        working-directory: services/oauth-consent-app
+        run: npm ci
+
+      - name: Test OAuth consent app
+        working-directory: services/oauth-consent-app
+        run: npm test
+
+      - name: Build OAuth consent app
+        working-directory: services/oauth-consent-app
+        run: npm run build
+
+      - name: Smoke test public remote MCP endpoint
+        run: node scripts/smoke-test-remote-mcp.mjs
+
+      - name: Validate server.json schema
+        run: node scripts/validate-server-json.mjs
+
+      - name: Stamp release version into server.json
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v}
+          tmp_file=$(mktemp)
+          jq --arg version "$VERSION" '.version = $version' server.json > "$tmp_file"
+          mv "$tmp_file" server.json
+
+      - name: Install mcp-publisher
+        run: |
+          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+
+      - name: Authenticate to MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server to MCP Registry
+        run: ./mcp-publisher publish
